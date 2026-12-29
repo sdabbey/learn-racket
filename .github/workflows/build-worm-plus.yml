@@ -1,0 +1,63 @@
+name: Build Worm-Plus
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "path/to/worm-plus.rkt"
+      - ".github/workflows/build-worm-plus.yml"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Racket
+        uses: Bogdanp/setup-racket@v1.16
+        with:
+          architecture: x64
+          distribution: full
+          variant: CS
+
+      - name: Build and distribute
+        shell: pwsh
+        run: |
+          raco exe --gui --ico "capstone-project/worm-plus.ico" -o worm-plus.exe "capstone-project/worm-plus-build.rkt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          raco distribute worm-plus-windows worm-plus.exe
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: worm-plus-windows
+          path: worm-plus-windows/
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Racket
+        uses: Bogdanp/setup-racket@v1.16
+        with:
+          architecture: x64
+          distribution: full
+          variant: CS
+
+      - name: Build and distribute
+        shell: bash
+        run: |
+          set -euo pipefail
+          raco exe --gui --ico "capstone-project/worm-plus.ico" -o worm-plus "capstone-project/worm-plus.rkt"
+          raco distribute worm-plus-linux worm-plus
+          tar -czf worm-plus-linux.tar.gz worm-plus-linux
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: worm-plus-linux
+          path: worm-plus-linux.tar.gz
