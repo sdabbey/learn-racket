@@ -1,0 +1,32 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Racket
+        uses: Bogdanp/setup-racket@v1
+        with:
+          architecture: x64
+          distribution: full
+          variant: CS
+
+      - name: Build and distribute
+        shell: pwsh
+        run: |
+          raco exe --gui --ico "capstone-project/icon.ico" -o spacewar.exe "capstone-project/spacewar-build.rkt"
+          raco distribute spacewar-windows spacewar.exe
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: spacewar-windows
+          path: spacewar-windows/
