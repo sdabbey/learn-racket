@@ -825,17 +825,17 @@
 
 
 ;;; Wire up laser firing for both players.
-(define (key-event.v3 sw ke)
-  (cond
-    [(key=? "left" ke) (make-sw (turn-ship-counterclockwise (sw-wedge sw)) (sw-needle sw))]
-    [(key=? "right" ke) (make-sw (turn-ship-clockwise (sw-wedge sw)) (sw-needle sw))]
-    [(key=? "up" ke) (make-sw (thrust (sw-wedge sw)) (sw-needle sw))]
-    [(key=? "down" ke) (make-sw (fire-laser (sw-wedge sw)) (sw-needle sw))]
-    [(key=? "a" ke) (make-sw (sw-wedge sw) (turn-ship-counterclockwise (sw-needle sw)))]
-    [(key=? "d" ke) (make-sw (sw-wedge sw) (turn-ship-clockwise (sw-needle sw)))]
-    [(key=? "w" ke) (make-sw (sw-wedge sw) (thrust (sw-needle sw)))]
-    [(key=? "s" ke) (make-sw (sw-wedge sw) (fire-laser (sw-needle sw)))]
-    [else sw]))
+;; (define (key-event.v3 sw ke)
+;;   (cond
+;;     [(key=? "left" ke) (make-sw (turn-ship-counterclockwise (sw-wedge sw)) (sw-needle sw))]
+;;     [(key=? "right" ke) (make-sw (turn-ship-clockwise (sw-wedge sw)) (sw-needle sw))]
+;;     [(key=? "up" ke) (make-sw (thrust (sw-wedge sw)) (sw-needle sw))]
+;;     [(key=? "down" ke) (make-sw (fire-laser (sw-wedge sw)) (sw-needle sw))]
+;;     [(key=? "a" ke) (make-sw (sw-wedge sw) (turn-ship-counterclockwise (sw-needle sw)))]
+;;     [(key=? "d" ke) (make-sw (sw-wedge sw) (turn-ship-clockwise (sw-needle sw)))]
+;;     [(key=? "w" ke) (make-sw (sw-wedge sw) (thrust (sw-needle sw)))]
+;;     [(key=? "s" ke) (make-sw (sw-wedge sw) (fire-laser (sw-needle sw)))]
+;;     [else sw]))
 
 
 (define (key-event.v4 sw ke)
