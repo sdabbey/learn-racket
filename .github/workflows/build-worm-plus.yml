@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          raco exe --gui --ico "capstone-project/worm-plus.ico" -o worm-plus "capstone-project/worm-plus.rkt"
+          raco exe --gui --ico "capstone-project/worm-plus.ico" -o worm-plus "capstone-project/worm-plus-build.rkt"
           raco distribute worm-plus-linux worm-plus
           tar -czf worm-plus-linux.tar.gz worm-plus-linux
 
